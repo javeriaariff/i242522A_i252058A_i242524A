@@ -1,0 +1,5 @@
+Group number: <GROUP_NUMBER>
+
+1. <Full name>, <Roll number>, <Section>   (Member 1: network and cargo)
+2. <Full name>, <Roll number>, <Section>   (Member 2: strings, scheduling, queues)
+3. <Full name>, <Roll number>, <Section>   (Member 3: infrastructure, hard problems, integration)
