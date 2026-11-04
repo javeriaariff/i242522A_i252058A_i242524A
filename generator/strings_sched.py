@@ -1,16 +1,3 @@
-"""MEMBER 2 MODULE: radio_log, radio_patterns, radio_reports, windows, incidents.
-
-*** PLACEHOLDER ***  Structurally valid data only (right sheets, ranges,
-correct pattern counts, touching windows, alarm rates).  It does NOT satisfy
-the signature rules (window overlap, 30 of 38 symbols, dominant symbol, mean
-priority) or trap case 49.  Member 2 replaces generate() but keeps the contract:
-
-    generate(seed, case_no, tier, scenario, cfg) -> {sheet: [row dict, ...]}
-
-Rows are dicts keyed by column name WITHOUT case_id.  Sizes from cfg:
-log_len, rep_len_a, rep_len_b, n_windows, n_alarms.
-Use common.rng_for(seed, k, "m2").
-"""
 from common import ALPHABET, count_overlapping, rng_for
 
 PATTERN_LENGTHS = [2, 4, 8, 12, 20, 40]
