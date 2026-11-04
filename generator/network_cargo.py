@@ -7,7 +7,6 @@ PENALTIES = (0, 1, 2, 4, 6)
 
 
 def _crate_categories(rng, n, scenario):
-    """Return categories while guaranteeing each scenario's required ratio."""
     cats = [rng.randint(0, 4) for _ in range(n)]
 
     if scenario == 1:       # Delta Flood: >=55% food/water
@@ -42,12 +41,9 @@ def _crate_categories(rng, n, scenario):
 
 
 def _make_crates(rng, k, scenario, n):
-    """Create crate records. Cases 46 and 47 have deliberately hostile data."""
     cats = _crate_categories(rng, n, scenario)
     serials = rng.sample(range(10_000_000, 100_000_000), n)
 
-    # Trap 47: one high-density item is selected first by the greedy method.
-    # It leaves too little capacity for either of the two better combined items.
     if k == 47:
         crates = [
             dict(crate_id=1, cat=cats[0], weight=11, value=20,
@@ -63,7 +59,6 @@ def _make_crates(rng, k, scenario, n):
                                serial=serials[i]))
         return crates
 
-    # Trap 46: in crate_id order, at least three fields are monotone.
     if k == 46:
         weights = sorted(rng.randint(1, 20) for _ in range(n))
         values = sorted(rng.randint(10, 100) for _ in range(n))
@@ -84,11 +79,6 @@ def _make_crates(rng, k, scenario, n):
 
 
 def _make_locations(rng, V, scenario, k):
-    """Location 0 is always HQ. Keep three clear relief targets.
-
-    For scenario 5 and trap 48, exactly three non-HQ S/H locations are used,
-    so the target picker must include the deliberately difficult destination.
-    """
     types = ["D"] + ["J"] * (V - 1)
 
     if k == 48:
@@ -113,8 +103,6 @@ def _make_locations(rng, V, scenario, k):
 
     # Make the path costs in the deliberately planted route example clear.
     if scenario != 5 and k != 48 and V >= 5:
-        # The expensive two-road route is 0-1-3; the cheap three-road route
-        # is 0-2-4-3. The high-cost edges are assigned in _make_roads.
         pass
 
     return [
@@ -232,8 +220,6 @@ def _make_waves(rng, edges, n_waves, scenario, k, V):
     if scenario in (1, 5) and k < 46:
         n_waves = max(3, n_waves)
 
-    # For scenario 5, close the final road in the path. This disconnects
-    # location V-1 from HQ after all closure waves are applied.
     special_road = len(edges) - 1 if scenario == 5 and k < 46 else None
     selected = []
     if special_road is not None:
