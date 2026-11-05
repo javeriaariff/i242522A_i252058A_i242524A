@@ -1,0 +1,96 @@
+=== Validating cases.xlsx ===
+53-00  PASS
+53-01  PASS
+53-02  PASS
+53-03  PASS
+53-04  PASS
+53-05  PASS
+53-06  PASS
+53-07  PASS
+53-08  PASS
+53-09  PASS
+53-10  PASS
+53-11  PASS
+53-12  PASS
+53-13  PASS
+53-14  PASS
+53-15  PASS
+53-16  PASS
+53-17  PASS
+53-18  PASS
+53-19  PASS
+53-20  PASS
+53-21  PASS
+53-22  PASS
+53-23  PASS
+53-24  PASS
+53-25  PASS
+53-26  PASS
+53-27  PASS
+53-28  PASS
+53-29  PASS
+53-30  PASS
+53-31  PASS
+53-32  PASS
+53-33  PASS
+53-34  PASS
+53-35  PASS
+53-36  PASS
+53-37  PASS
+53-38  PASS
+53-39  PASS
+53-40  PASS
+53-41  PASS
+53-42  PASS
+53-43  PASS
+53-44  PASS
+53-45  PASS
+53-46  PASS
+53-47  PASS
+53-48  PASS
+53-49  PASS
+--- 50/50 cases PASS
+
+=== Rejection tests in validator/tests ===
+OK   broken_A__V1_bad_header.xlsx: REJECTED by V1  ->  V1 (crates): header is ['case_id', 'crate_id', 'cat', 'wt', 'value', 'expiry', 'serial'], expected ['case_id',
+OK   broken_A__V1_missing_sheet.xlsx: REJECTED by V1  ->  V1: sheets are ['cases', 'crates', 'locations', 'roads', 'waves', 'radio_log', 'radio_patterns', 'radio_report
+OK   broken_A__V1_scenario_as_text.xlsx: REJECTED by V1  ->  V1 (cases): row 2 scenario: must be an integer, got '4'
+OK   broken_A__V1_wrong_tier.xlsx: REJECTED by V1  ->  V1: tier is 'X', case 3 must be tier 'S'
+OK   broken_A__V2_bad_penalty.xlsx: REJECTED by V2  ->  V2: locations.penalty has invalid value(s), e.g. 3
+OK   broken_A__V2_capacity_too_big.xlsx: REJECTED by V2  ->  V2: capacity 120 outside 10%-70% of total weight 120 (12..84)
+OK   broken_A__V2_drum_price_over_500.xlsx: REJECTED by V2  ->  V2: drum_prices.price has 1 value(s) outside 1..500 (e.g. 501)
+OK   broken_A__V2_weight_out_of_range.xlsx: REJECTED by V2  ->  V2: crates.weight has 1 value(s) outside 1..20 (e.g. 25)
+OK   broken_A__V3_duplicate_crate_id.xlsx: REJECTED by V3  ->  V3: crate_id is not consecutive from 1
+OK   broken_A__V3_target_is_hq.xlsx: REJECTED by V3  ->  V3: target 0 must be a shelter or hospital, not the HQ
+OK   broken_A__V4_disconnected_network.xlsx: REJECTED by V4  ->  V4: network is disconnected before closures (5/6 reachable)
+OK   broken_A__V5_claim_cargo_wrong.xlsx: REJECTED by V5  ->  V5: claims.cargo_opt = 428, recomputed 427
+OK   broken_A__V5_edit_bound_too_small.xlsx: REJECTED by V5  ->  V5: edit_bound 8 not in [9 (true distance), 47]
+OK   broken_A__V5_pattern_count_wrong.xlsx: REJECTED by V5  ->  V5: pattern 2 count is 2, recomputed 1
+OK   broken_A__V6_assignment_breaks_rule.xlsx: REJECTED by V6  ->  V6: planted assignment violates 4 safety rule(s)
+OK   broken_A__V6_cover_missing_node.xlsx: REJECTED by V6  ->  V6: sensor_cover has 2 rows / 2 distinct nodes, sensor_k is 3
+OK   broken_A__V6_ration_target_wrong.xlsx: REJECTED by V6  ->  V6: planted rations sum to 1233, rations_target is 1234
+OK   broken_A__V6_tour_repeats_site.xlsx: REJECTED by V6  ->  V6: tour is not a permutation of all sites starting at site 0
+OK   broken_A__V6_wrong_tour_length.xlsx: REJECTED by V6  ->  V6: tour_length 3209 but the tour measures 3208
+OK   broken_B__V1_bad_header.xlsx: REJECTED by V1  ->  V1 (crates): header is ['case_id', 'crate_id', 'cat', 'wt', 'value', 'expiry', 'serial'], expected ['case_id',
+OK   broken_B__V1_missing_sheet.xlsx: REJECTED by V1  ->  V1: sheets are ['cases', 'crates', 'locations', 'roads', 'waves', 'radio_log', 'radio_patterns', 'radio_report
+OK   broken_B__V1_scenario_as_text.xlsx: REJECTED by V1  ->  V1 (cases): row 2 scenario: must be an integer, got '1'
+OK   broken_B__V1_wrong_tier.xlsx: REJECTED by V1  ->  V1: tier is 'X', case 24 must be tier 'M'
+OK   broken_B__V2_bad_penalty.xlsx: REJECTED by V2  ->  V2: locations.penalty has invalid value(s), e.g. 3
+OK   broken_B__V2_capacity_too_big.xlsx: REJECTED by V2  ->  V2: capacity 1790 outside 10%-70% of total weight 1790 (179..1253)
+OK   broken_B__V2_drum_price_over_500.xlsx: REJECTED by V2  ->  V2: drum_prices.price has 1 value(s) outside 1..500 (e.g. 501)
+OK   broken_B__V2_weight_out_of_range.xlsx: REJECTED by V2  ->  V2: crates.weight has 1 value(s) outside 1..20 (e.g. 25)
+OK   broken_B__V3_duplicate_crate_id.xlsx: REJECTED by V3  ->  V3: crate_id is not consecutive from 1
+OK   broken_B__V3_target_is_hq.xlsx: REJECTED by V3  ->  V3: target 0 must be a shelter or hospital, not the HQ
+OK   broken_B__V4_disconnected_network.xlsx: REJECTED by V4  ->  V4: network is disconnected before closures (39/40 reachable)
+OK   broken_B__V5_edit_bound_too_small.xlsx: REJECTED by V5  ->  V5: edit_bound 10 not in [11 (true distance), 83]
+OK   broken_B__V5_pattern_count_wrong.xlsx: REJECTED by V5  ->  V5: pattern 2 count is 2, recomputed 1
+OK   broken_B__V6_assignment_breaks_rule.xlsx: REJECTED by V6  ->  V6: planted assignment violates 5 safety rule(s)
+OK   broken_B__V6_cover_missing_node.xlsx: REJECTED by V6  ->  V6: sensor_cover has 7 rows / 7 distinct nodes, sensor_k is 8
+OK   broken_B__V6_ration_target_wrong.xlsx: REJECTED by V6  ->  V6: planted rations sum to 1660, rations_target is 1661
+OK   broken_B__V6_tour_repeats_site.xlsx: REJECTED by V6  ->  V6: tour is not a permutation of all sites starting at site 0
+OK   broken_B__V6_wrong_tour_length.xlsx: REJECTED by V6  ->  V6: tour_length 3651 but the tour measures 3650
+OK   valid_A.xlsx: PASS (as it should)
+OK   valid_B.xlsx: PASS (as it should)
+--- 37 broken copies rejected, 0 not rejected
+
+OVERALL: PASS

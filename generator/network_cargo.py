@@ -46,17 +46,19 @@ def _make_crates(rng, k, scenario, n):
 
     if k == 47:
         crates = [
-            dict(crate_id=1, cat=cats[0], weight=11, value=20,
-                 expiry=100, serial=serials[0]),
-            dict(crate_id=2, cat=cats[1], weight=10, value=18,
-                 expiry=200, serial=serials[1]),
-            dict(crate_id=3, cat=cats[2], weight=10, value=18,
-                 expiry=300, serial=serials[2]),
-        ]
+    dict(crate_id=1, cat=cats[0], weight=11, value=100,
+         expiry=100, serial=serials[0]),
+    dict(crate_id=2, cat=cats[1], weight=10, value=90,
+         expiry=200, serial=serials[1]),
+    dict(crate_id=3, cat=cats[2], weight=10, value=90,
+         expiry=300, serial=serials[2]),
+]
         for i in range(3, n):
-            crates.append(dict(crate_id=i + 1, cat=cats[i], weight=15,
-                               value=10, expiry=rng.randint(0, 999),
-                               serial=serials[i]))
+            crates.append(dict(crate_id=i + 1, cat=cats[i],
+                            weight=rng.randint(10, 11),
+                            value=rng.randint(10, 20),
+                            expiry=rng.randint(0, 999),
+                            serial=serials[i]))
         return crates
 
     if k == 46:
@@ -242,34 +244,45 @@ def generate(seed, k, tier, scenario, cfg):
     rng = rng_for(seed, k, "m1")
     out = {}
 
+    # 1. Generate crates using scenario-specific rules and trap logic.
     n = cfg["n_crates"]
-    serials = rng.sample(range(10_000_000, 100_000_000), n)
-    out["crates"] = [dict(crate_id=i + 1, cat=rng.randint(0, 4), weight=rng.randint(1, 20),
-                          value=rng.randint(10, 100), expiry=rng.randint(0, 999),
-                          serial=serials[i]) for i in range(n)]
+    out["crates"] = _make_crates(rng, k, scenario, n)
 
+    # 2. Generate locations with the required HQ, special locations,
+    #    and scenario-specific penalties.
     V = cfg["V"]
-    types = ["D"] + ["S", "H", "S"] + [rng.choice("DSHJ") for _ in range(V - 4)]
-    out["locations"] = [dict(loc_id=i, type=types[i],
-                             penalty=0 if i == 0 else rng.choice(PENALTIES)) for i in range(V)]
+    out["locations"] = _make_locations(rng, V, scenario, k)
 
-    edges = {(rng.randrange(v), v) for v in range(1, V)}          # random tree
-    target = rng.randint(V - 1, min(3 * V, V * (V - 1) // 2))
-    while len(edges) < target:
-        a, b = rng.sample(range(V), 2)
-        edges.add((min(a, b), max(a, b)))
-    edges = sorted(edges)
-    out["roads"] = [dict(road_no=i, u=u, v=v, minutes=rng.randint(1, 60),
-                         cable=rng.randint(1, 100)) for i, (u, v) in enumerate(edges)]
+    # 3. Generate the road network.
+    if k == 48:
+        edges = _make_trap48_graph(rng, V)
+    else:
+        edges = _make_general_graph(rng, V, scenario, k)
 
-    E, nw = len(edges), cfg["n_waves"]
-    ids = list(range(E))
-    rng.shuffle(ids)
-    pos, waves = 0, []
-    for w in range(1, nw + 1):
-        size = rng.randint(1, max(1, E // 4))
-        size = max(1, min(size, E - pos - (nw - w)))
-        waves += [dict(wave_no=w, road_no=r) for r in ids[pos:pos + size]]
-        pos += size
-    out["waves"] = waves
+    # Keep road numbering consistent with the sorted endpoint pairs.
+    edge_items = sorted(edges.items())
+
+    out["roads"] = [
+        dict(
+            road_no=i,
+            u=u,
+            v=v,
+            minutes=edges[(u, v)][0],
+            cable=edges[(u, v)][1]
+        )
+        for i, (u, v) in enumerate(
+            (pair for pair, _ in edge_items)
+        )
+    ]
+
+    # 4. Generate closure waves using the same road numbering.
+    out["waves"] = _make_waves(
+        rng,
+        edges,
+        cfg["n_waves"],
+        scenario,
+        k,
+        V
+    )
+
     return out

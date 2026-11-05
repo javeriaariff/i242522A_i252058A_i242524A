@@ -52,7 +52,7 @@ RANGES = {
 # Trap cases override one range each (Section 2).
 TRAP_RANGES = {
     46: dict(crates=(1500, 3000)),
-    47: dict(crates=(12, 60)),
+    47: dict(crates=(12, 17)),
     48: dict(V=(1500, 3000)),
     49: dict(log=(50000, 100000)),
 }
