@@ -38,7 +38,21 @@ cases.xlsx, validation_report.txt, members.txt, repository.txt, approach note, p
 
 ## Status of the modules
 
-`network_cargo.py` and `strings_sched.py` are **placeholders** that produce structurally valid data so the pipeline runs. They do not yet satisfy the signature rules or traps, and `checks_m1.py` / `checks_m2.py` are empty. Until Members 1 and 2 finish, 6 of the broken test copies (V3 duplicate crate id, V4 disconnected network, V5 wrong pattern count) are not rejected and the report says `OVERALL: FAIL`. That is intended: those lines are the to-do list.
+All three members' generator and validator contributions have been integrated.
+
+- `network_cargo.py`: crates, locations, roads and waves.
+- `strings_sched.py`: radio logs, patterns, reports, windows and incidents.
+- `hard_problems.py`: sites, tours, pipeline dimensions, drum prices, sensors, safety rules and rations.
+- `checks_m1.py`, `checks_m2.py`, and `checks_m3.py`: member-specific validation checks.
+- `checks_core.py` and `validate.py`: shared validation framework and core checks.
+
+The final generated workbook contains 50 cases. The validation report confirms:
+- 50/50 generated cases pass.
+- 37/37 broken test workbooks are rejected.
+- Both valid test workbooks pass.
+- Overall validation status: PASS.
+
+The generator is deterministic for a given group seed. Never edit `cases.xlsx` manually; regenerate it using the documented command.
 
 ## Rules to remember
 
