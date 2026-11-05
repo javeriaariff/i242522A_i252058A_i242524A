@@ -6,9 +6,9 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "algorithms"))
 
-from member1.inventory import knapsack_dp, knapsack_with_items, greedy_by_value_per_kg
-from member1.routing import dijkstra, fewest_roads
-from member1.network import kruskal_mst
+from algorithms.inventory import knapsack_dp, knapsack_with_items, greedy_by_value_per_kg
+from algorithms.routing import dijkstra, fewest_roads
+from algorithms.network import kruskal_mst
 
 
 class Member1AlgorithmTests(unittest.TestCase):
