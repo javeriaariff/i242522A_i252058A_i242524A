@@ -1,5 +1,5 @@
-Group number: 53
+Group number:  53 
 
-1. Zainab Tariq, 24i-2524, A (Member 1: network and cargo)
-2. Yusra Shehzad, 24i-2058, A (Member 2: strings, scheduling, queues)
-3. Javeria Arif, 24i-2522, A (Member 3: infrastructure, hard problems, integration)
+1. Javeria Arif,  24i-2522 ,  A    (Member 1: network and cargo)
+2.  Yusra Shehzad ,  24i-2058 ,  A    (Member 2: strings, scheduling, queues)
+3.  Zainab Tariq ,  24i-2524 ,  A    (Member 3: infrastructure, hard problems, integration)

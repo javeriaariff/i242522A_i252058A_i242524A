@@ -1,8 +1,7 @@
-# Generated Excel workbooks
-cases.xlsx
-~$*.xlsx
-
-# Python test/cache files
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
+.venv/
+venv/
+.env
+.DS_Store

@@ -1,0 +1,10 @@
+LIFELINE Phase 2 starter package
+
+1. Read README.md and algorithm report.pdf.
+2. Keep Phase 1 generator/validator materials; they are included here.
+3. Extract data/phase2_datasets.zip before implementing/running data loading.
+4. Replace every TODO / NotImplementedError with your own implementation.
+5. Add real tests, benchmark results, plots, sample outputs, and final report.
+6. Do not submit placeholder files or fabricated measurements as completed work.
+
+The Phase 2 directory structure is a starter only; it is not a completed engine.

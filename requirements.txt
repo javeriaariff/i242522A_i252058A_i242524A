@@ -1,1 +1,5 @@
-openpyxl>=3.1
+# TODO: Add and pin runtime and test dependencies after implementation.
+pytest
+pandas
+openpyxl
+matplotlib
