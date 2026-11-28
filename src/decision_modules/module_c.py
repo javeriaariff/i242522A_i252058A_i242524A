@@ -1,5 +1,7 @@
 """Module C: rescue scheduling (weighted interval scheduling).
 
+Window = dict with window_id, start, finish, value. Touching windows
+(finish == start) are compatible. Ties are broken by window_id ascending.
 """
 
 
