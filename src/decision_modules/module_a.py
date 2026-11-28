@@ -6,13 +6,7 @@ Baseline: greedy by value/weight, exact fraction compare (cross-multiplication),
           O(n log n); it is NOT optimal (trap case 47).
 Both return the same result dictionary so the campaign can swap them.
 
-Tie rules (documented, deterministic):
-  * DP processes crates in crate_id order and takes a crate only when it
-    STRICTLY improves a cell, so among optimal sets the reconstruction
-    returns the same set every run.
-  * Greedy sorts by ratio desc, then crate_id asc (total order of Sec. 4.4)
-    and walks the whole list, adding every crate that still fits.
-Owner: Member 1 (Zainab Tariq).
+
 """
 from functools import cmp_to_key
 
