@@ -6,4 +6,4 @@ threads: 1 (single-threaded)
 timing: time.perf_counter, 1 warm-up discarded, median of 5, IQR (inclusive quartiles)
 memory: tracemalloc peak of one separate run, beyond the input
 dataset: master_release_v1
-run at: 2026-11-29 09:20:07 UTC
+run at: 2026-11-29 10:28:12 UTC

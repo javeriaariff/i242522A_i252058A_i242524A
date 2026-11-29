@@ -1,9 +1,9 @@
 module,experiment,algorithm,sizes,slope,ci95_low,ci95_high,r2,mean_rel_error,theory
-C,scaling,earliest_finish_greedy,6,1.250,1.107,1.393,0.9932,0.101,n log n
-C,scaling,weighted_interval_dp,6,1.311,0.970,1.652,0.9660,0.192,n log n
-D,scaling,heap,6,1.237,1.102,1.372,0.9938,0.114,n log n
-D,scaling,scan,6,2.110,1.991,2.230,0.9983,0.089,n^2
-E,edit_scaling,edit_distance_table,5,2.080,1.915,2.244,0.9982,0.078,n^2
-E,edit_scaling,edit_distance_two_rows,5,1.960,1.774,2.146,0.9973,0.079,n^2
-E,kmp_vs_naive_trap49,kmp,6,1.142,1.015,1.269,0.9936,0.098,N (linear)
-E,kmp_vs_naive_trap49,naive,6,1.155,0.951,1.358,0.9842,0.135,N*M worst case (linear here: M fixed)
+C,scaling,earliest_finish_greedy,6,1.174,0.965,1.384,0.9838,0.170,n log n
+C,scaling,weighted_interval_dp,6,1.412,1.173,1.652,0.9853,0.186,n log n
+D,scaling,heap,6,1.280,1.151,1.410,0.9947,0.100,n log n
+D,scaling,scan,6,2.146,1.954,2.338,0.9958,0.145,n^2
+E,edit_scaling,edit_distance_table,5,2.208,1.961,2.454,0.9963,0.122,n^2
+E,edit_scaling,edit_distance_two_rows,5,2.228,1.763,2.693,0.9873,0.198,n^2
+E,kmp_vs_naive_trap49,kmp,6,1.185,1.011,1.359,0.9889,0.104,N (linear)
+E,kmp_vs_naive_trap49,naive,6,1.144,0.964,1.325,0.9872,0.125,N*M worst case (linear here: M fixed)
