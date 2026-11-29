@@ -1,0 +1,22 @@
+module,experiment,algorithm,sizes,slope,ci95_low,ci95_high,r2,mean_rel_error,theory
+G,matrix_chain_comparison,bottom_up_dp,5,2.336,2.054,2.619,0.9957,0.066,O(n^3)
+G,matrix_chain_comparison,top_down_memoised,5,2.742,2.317,3.167,0.9929,0.087,O(n^3)
+G,matrix_chain_scaling,bottom_up_dp,5,2.483,2.135,2.830,0.9942,0.171,O(n^3)
+G,rod_cutting_comparison,bottom_up_dp,5,1.464,0.805,2.123,0.9434,0.301,O(n^2)
+G,rod_cutting_comparison,top_down_memoised,5,1.814,1.554,2.073,0.9940,0.106,O(n^2)
+G,rod_cutting_scaling,bottom_up_dp,5,1.982,1.892,2.071,0.9994,0.041,O(n^2)
+H,dpll_scaling,dpll_3sat,5,1.731,1.258,2.204,0.9783,0.089,Exponential worst case
+H,subset_sum_comparison,exhaustive,6,5.946,2.772,9.120,0.8711,0.552,O(2^n)
+H,subset_sum_comparison,subset_sum_dp,6,2.264,0.777,3.751,0.8170,0.262,O(n*T)
+H,subset_sum_scaling,subset_sum_dp,5,2.088,1.613,2.563,0.9849,0.235,O(n*T)
+H,tsp_exact_comparison,brute_force,4,13.543,8.028,19.057,0.9824,0.487,O(n!)
+H,tsp_exact_comparison,held_karp,4,5.897,3.424,8.370,0.9814,0.198,O(n^2 * 2^n)
+H,tsp_exact_scaling,held_karp,6,8.509,6.790,10.228,0.9793,0.457,O(n^2 * 2^n)
+H,tsp_heuristic_scaling,nearest_neighbour,4,1.925,1.749,2.101,0.9991,0.041,O(n^2)
+H,tsp_heuristic_scaling,nearest_neighbour_plus_2opt,4,1.928,1.478,2.378,0.9942,0.098,O(n^2) per pass; repeated passes
+H,vertex_cover_parameter,parameterised_branching,4,2.790,-2.113,7.693,0.7499,0.742,O(2^k * polynomial(n))
+I,closest_pair_comparison,brute_force,5,2.002,1.976,2.028,1.0000,0.011,O(n^2)
+I,closest_pair_comparison,divide_and_conquer,5,1.174,1.140,1.207,0.9998,0.015,O(n log n)
+I,closest_pair_scaling,divide_and_conquer,6,1.130,1.082,1.177,0.9991,0.037,O(n log n)
+I,multiplication_comparison,karatsuba,5,1.655,1.512,1.798,0.9978,0.067,O(n^log2(3))
+I,multiplication_comparison,schoolbook,5,1.994,1.918,2.070,0.9996,0.034,O(n^2)

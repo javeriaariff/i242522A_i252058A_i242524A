@@ -1,0 +1,9 @@
+machine: Windows-11-10.0.26200-SP0
+processor: Intel64 Family 6 Model 142 Stepping 12, GenuineIntel
+cpu_count: 8
+python: 3.14.2 (CPython)
+threads: 1 (single-threaded)
+timing: time.perf_counter, 1 warm-up discarded, median of 5, IQR (inclusive quartiles)
+memory: tracemalloc peak of one separate run, beyond the input
+dataset: master_release_v1
+run at: 2026-11-29 09:20:07 UTC

@@ -1,5 +1,4 @@
-# TODO: Add and pin runtime and test dependencies after implementation.
-pytest
-pandas
-openpyxl
-matplotlib
+pytest==9.2.0
+pandas==3.0.0
+openpyxl==3.1.5
+matplotlib==3.10.8
