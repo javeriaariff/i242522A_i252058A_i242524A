@@ -3,6 +3,8 @@
 
 Member 1: cases, crates, locations, roads, waves, claims.
 Member 2: windows, incidents, radio.
+Member 3: pipeline_dims, drum_prices, safety_rules, safety_planted,
+          rations, sites, tour, sensor_edges, sensor_cover.
 Shared: sampling, case loading and validation helpers.
 """
 
@@ -16,7 +18,7 @@ class DataError(Exception):
     pass
 
 
-# Required columns for Member 1's dataset tables.
+# Required columns for all dataset tables.
 TABLE_COLUMNS = {
     "cases": {
         "case_id", "group_seed", "case_no", "tier", "scenario",
@@ -39,6 +41,35 @@ TABLE_COLUMNS = {
     "claims": {
         "case_id", "cargo_opt", "window_count_opt",
         "window_value_opt", "drum_opt", "tour_opt", "cover_min"
+    },
+
+    # Member 3 tables
+    "pipeline_dims": {
+        "case_id", "idx", "dim"
+    },
+    "drum_prices": {
+        "case_id", "length", "price"
+    },
+    "safety_rules": {
+        "case_id", "rule_no", "lit_1", "lit_2", "lit_3"
+    },
+    "safety_planted": {
+        "case_id", "switch", "value"
+    },
+    "rations": {
+        "case_id", "item", "value", "planted"
+    },
+    "sites": {
+        "case_id", "site_no", "x", "y"
+    },
+    "tour": {
+        "case_id", "step", "site_no"
+    },
+    "sensor_edges": {
+        "case_id", "u", "v"
+    },
+    "sensor_cover": {
+        "case_id", "node"
     }
 }
 
@@ -60,7 +91,18 @@ INTEGER_COLUMNS = {
     "claims": {
         "cargo_opt", "window_count_opt", "window_value_opt",
         "drum_opt", "tour_opt", "cover_min"
-    }
+    },
+
+    # Member 3 tables
+    "pipeline_dims": {"idx", "dim"},
+    "drum_prices": {"length", "price"},
+    "safety_rules": {"rule_no", "lit_1", "lit_2", "lit_3"},
+    "safety_planted": {"switch", "value"},
+    "rations": {"item", "value", "planted"},
+    "sites": {"site_no", "x", "y"},
+    "tour": {"step", "site_no"},
+    "sensor_edges": {"u", "v"},
+    "sensor_cover": {"node"}
 }
 
 
@@ -189,6 +231,30 @@ def load_cases(data_dir, case_ids, tables=None):
 def load_case(data_dir, case_id):
     """Load one case and its default dataset tables."""
     data = load_cases(data_dir, [case_id])
+
+    if case_id not in data:
+        raise DataError(f"Case not found: {case_id}")
+
+    return data[case_id]
+
+
+def load_module_data(data_dir, case_id):
+    """Load all inputs required by Modules G, H and I for one case."""
+
+    tables = (
+        "claims",
+        "pipeline_dims",
+        "drum_prices",
+        "safety_rules",
+        "safety_planted",
+        "rations",
+        "sites",
+        "tour",
+        "sensor_edges",
+        "sensor_cover"
+    )
+
+    data = load_cases(data_dir, [case_id], tables=tables)
 
     if case_id not in data:
         raise DataError(f"Case not found: {case_id}")
@@ -331,7 +397,6 @@ def pool_crates(cases):
 PENALTIES = (0, 1, 2, 4, 6)
 
 
-
 def synthetic_graph(n, seed=53, extra_ratio=0.5):
     """Generate a connected, seeded undirected graph for experiments."""
     if n < 1:
@@ -386,4 +451,3 @@ def synthetic_graph(n, seed=53, extra_ratio=0.5):
         })
 
     return locs, roads
-

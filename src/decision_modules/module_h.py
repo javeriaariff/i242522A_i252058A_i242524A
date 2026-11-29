@@ -1,3 +1,4 @@
+
 """Module H: Exact algorithms and TSP heuristics.
 
 Handles:
@@ -51,22 +52,12 @@ def dpll_3sat(clauses, num_variables=None):
     """
     Solve 3-SAT using the DPLL algorithm.
 
-    Positive literal  = variable is True.
-    Negative literal  = variable is False.
+    Positive literal = variable is True.
+    Negative literal = variable is False.
 
-    Example:
-        (1, -2, 3)
-
-    means:
-        x1 OR NOT x2 OR x3
-
-    Uses:
-        Unit propagation
-        Recursive branching
-        Backtracking
+    Uses unit propagation, recursive branching and backtracking.
 
     Exact algorithm.
-
     Worst-case time: O(2^n * m)
     Space: O(n + m)
     """
@@ -81,7 +72,9 @@ def dpll_3sat(clauses, num_variables=None):
     n = num_variables if num_variables is not None else largest_variable
 
     if n < largest_variable:
-        raise ValueError("num_variables is smaller than a literal variable.")
+        raise ValueError(
+            "num_variables is smaller than a literal variable."
+        )
 
     def propagate(formula, assignment):
 
@@ -94,7 +87,6 @@ def dpll_3sat(clauses, num_variables=None):
 
             for clause in formula:
 
-                # Clause is already satisfied.
                 satisfied = any(
                     (lit > 0 and assignment.get(abs(lit)) is True)
                     or
@@ -105,17 +97,14 @@ def dpll_3sat(clauses, num_variables=None):
                 if satisfied:
                     continue
 
-                # Remove assigned variables from the clause.
                 remaining = [
                     lit for lit in clause
                     if abs(lit) not in assignment
                 ]
 
-                # Empty clause means contradiction.
                 if not remaining:
                     return None, None
 
-                # Unit clause forces an assignment.
                 if len(remaining) == 1:
                     unit = remaining[0]
                     break
@@ -143,29 +132,21 @@ def dpll_3sat(clauses, num_variables=None):
         if formula is None:
             return None
 
-        # All clauses satisfied.
         if not formula:
             return assignment
 
-        # Choose the most frequently occurring variable.
         frequency = {}
 
         for clause in formula:
-
             for literal in clause:
-
                 variable = abs(literal)
-
-                frequency[variable] = (
-                    frequency.get(variable, 0) + 1
-                )
+                frequency[variable] = frequency.get(variable, 0) + 1
 
         variable = max(
             frequency,
             key=lambda v: (frequency[v], -v)
         )
 
-        # Try True, then False.
         for value in (True, False):
 
             new_assignment = {
@@ -173,10 +154,7 @@ def dpll_3sat(clauses, num_variables=None):
                 variable: value
             }
 
-            answer = search(
-                formula,
-                new_assignment
-            )
+            answer = search(formula, new_assignment)
 
             if answer is not None:
                 return answer
@@ -186,7 +164,6 @@ def dpll_3sat(clauses, num_variables=None):
     assignment = search(clauses, {})
 
     if assignment is None:
-
         return {
             "satisfiable": False,
             "assignment": None,
@@ -219,13 +196,10 @@ def subset_sum(values, target, dp_limit=2_000_000):
     """
     Find a subset whose sum equals target.
 
-    Uses:
-        Dynamic Programming for smaller targets.
-        Meet-in-the-Middle for larger targets.
+    Uses Dynamic Programming for smaller targets.
+    Uses Meet-in-the-Middle for larger targets.
 
     Returns selected input indices.
-
-    Both methods are exact.
 
     DP:
         Time O(n * target)
@@ -247,7 +221,6 @@ def subset_sum(values, target, dp_limit=2_000_000):
         )
 
     if target == 0:
-
         return {
             "found": True,
             "indices": [],
@@ -275,11 +248,7 @@ def subset_sum(values, target, dp_limit=2_000_000):
                     new_sum <= target
                     and new_sum not in reachable
                 ):
-
-                    reachable[new_sum] = (
-                        old_sum,
-                        i
-                    )
+                    reachable[new_sum] = (old_sum, i)
 
             if target in reachable:
                 break
@@ -287,7 +256,6 @@ def subset_sum(values, target, dp_limit=2_000_000):
         algorithm = "subset_sum_dp"
 
         if target not in reachable:
-
             return {
                 "found": False,
                 "indices": [],
@@ -338,7 +306,6 @@ def subset_sum(values, target, dp_limit=2_000_000):
         right_lookup = {}
 
         for total, mask in right:
-
             if total <= target:
                 right_lookup.setdefault(total, mask)
 
@@ -349,18 +316,12 @@ def subset_sum(values, target, dp_limit=2_000_000):
             required = target - total
 
             if required in right_lookup:
-
-                match = (
-                    mask,
-                    right_lookup[required]
-                )
-
+                match = (mask, right_lookup[required])
                 break
 
         algorithm = "subset_sum_meet_in_the_middle"
 
         if match is None:
-
             return {
                 "found": False,
                 "indices": [],
@@ -396,11 +357,7 @@ def subset_sum(values, target, dp_limit=2_000_000):
 
 
 def subset_sum_exhaustive(values, target):
-    """
-    Brute-force reference implementation.
-
-    Only suitable for small arrays.
-    """
+    """Brute-force reference implementation for small arrays."""
 
     values = list(values)
 
@@ -409,7 +366,6 @@ def subset_sum_exhaustive(values, target):
         for indices in combinations(range(len(values)), size):
 
             if sum(values[i] for i in indices) == target:
-
                 return {
                     "found": True,
                     "indices": list(indices),
@@ -432,19 +388,11 @@ def subset_sum_exhaustive(values, target):
 # ============================================================
 
 def _manhattan(a, b):
-
-    return (
-        abs(a[0] - b[0])
-        + abs(a[1] - b[1])
-    )
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
 def tsp_length(points, tour):
-    """
-    Calculate total Manhattan tour length.
-
-    Includes the return edge to the starting city.
-    """
+    """Calculate total Manhattan tour length, including return edge."""
 
     if not tour:
         return 0
@@ -472,17 +420,12 @@ def tsp_held_karp(points, max_vertices=20):
 
     Time: O(n^2 * 2^n)
     Space: O(n * 2^n)
-
-    Exponential memory usage means this should only be used
-    for small instances.
     """
 
     points = [tuple(p) for p in points]
-
     n = len(points)
 
     if n == 0:
-
         return {
             "length": 0,
             "tour": [],
@@ -491,7 +434,6 @@ def tsp_held_karp(points, max_vertices=20):
         }
 
     if n == 1:
-
         return {
             "length": 0,
             "tour": [0],
@@ -500,13 +442,11 @@ def tsp_held_karp(points, max_vertices=20):
         }
 
     if n > max_vertices:
-
         raise ValueError(
             f"Held-Karp is limited to {max_vertices} vertices. "
             "Use Nearest Neighbour or 2-opt for larger instances."
         )
 
-    # dp[(mask, j)] = (cost, predecessor)
     dp = {}
 
     for j in range(1, n):
@@ -522,16 +462,11 @@ def tsp_held_karp(points, max_vertices=20):
 
         for subset in combinations(range(1, n), size):
 
-            mask = sum(
-                1 << (v - 1)
-                for v in subset
-            )
+            mask = sum(1 << (v - 1) for v in subset)
 
             for j in subset:
 
-                previous_mask = (
-                    mask ^ (1 << (j - 1))
-                )
+                previous_mask = mask ^ (1 << (j - 1))
 
                 best = min(
                     (
@@ -556,7 +491,6 @@ def tsp_held_karp(points, max_vertices=20):
         for j in range(1, n)
     )
 
-    # Reconstruct the tour.
     tour = [last]
     mask = full_mask
 
@@ -585,18 +519,12 @@ def tsp_held_karp(points, max_vertices=20):
 
 
 def tsp_bruteforce(points):
-    """
-    Exhaustive TSP reference solution.
-
-    Only suitable for very small instances.
-    """
+    """Exhaustive TSP reference solution for very small instances."""
 
     points = [tuple(p) for p in points]
-
     n = len(points)
 
     if n <= 1:
-
         return {
             "length": 0,
             "tour": list(range(n)),
@@ -610,11 +538,9 @@ def tsp_bruteforce(points):
     for permutation in permutations(range(1, n)):
 
         tour = [0] + list(permutation)
-
         cost = tsp_length(points, tour)
 
         if cost < best_cost:
-
             best_cost = cost
             best_tour = tour
 
@@ -627,11 +553,7 @@ def tsp_bruteforce(points):
 
 
 def tsp_nearest_neighbour(points):
-    """
-    Nearest Neighbour TSP heuristic.
-
-    NOT guaranteed to find the optimal tour.
-    """
+    """Nearest Neighbour TSP heuristic; not guaranteed optimal."""
 
     points = [tuple(p) for p in points]
 
@@ -667,18 +589,11 @@ def tsp_nearest_neighbour(points):
 
 
 def tsp_two_opt(points, initial_tour=None):
-    """
-    Improve a TSP tour using 2-opt.
-
-    Starts with Nearest Neighbour unless a starting tour is supplied.
-
-    This is a heuristic, not an exact algorithm.
-    """
+    """Improve a TSP tour using 2-opt; this is a heuristic."""
 
     points = [tuple(p) for p in points]
 
     if not points:
-
         return {
             "length": 0,
             "tour": [],
@@ -687,15 +602,12 @@ def tsp_two_opt(points, initial_tour=None):
         }
 
     if initial_tour is None:
-
         tour = tsp_nearest_neighbour(points)["tour"]
 
     else:
-
         tour = list(initial_tour)
 
     if sorted(tour) != list(range(len(points))):
-
         raise ValueError(
             "initial_tour must contain every point exactly once."
         )
@@ -713,7 +625,6 @@ def tsp_two_opt(points, initial_tour=None):
 
                 a = tour[i - 1]
                 b = tour[i]
-
                 c = tour[j]
                 d = tour[(j + 1) % n]
 
@@ -729,10 +640,7 @@ def tsp_two_opt(points, initial_tour=None):
 
                 if new_distance < old_distance:
 
-                    tour[i:j + 1] = reversed(
-                        tour[i:j + 1]
-                    )
-
+                    tour[i:j + 1] = reversed(tour[i:j + 1])
                     improved = True
 
     return {
@@ -744,25 +652,27 @@ def tsp_two_opt(points, initial_tour=None):
 
 
 # ============================================================
-# 4. VERTEX COVER USING PARAMETERISED BRANCHING
+# 4. VERTEX COVER USING OPTIMISED PARAMETERISED BRANCHING
 # ============================================================
 
 def minimum_vertex_cover(num_vertices, edges, parameter=None):
     """
-    Find a minimum Vertex Cover using branching.
+    Find a minimum Vertex Cover using exact parameterised branching.
 
-    A vertex cover is a set of vertices that touches every edge.
+    Improvements:
+        1. High-degree-first branching.
+        2. Forced vertex selection.
+        3. Greedy matching lower bound.
+        4. Memoisation of failed states.
 
     If parameter k is supplied:
         Decide whether a cover of size <= k exists.
 
     If k is not supplied:
-        Find the minimum cover by testing k = 0, 1, 2, ...
+        Find the minimum cover by testing increasing values of k.
 
     Exact algorithm.
-
-    Parameterised running time:
-        O(2^k * (n + m))
+    The basic parameterised branching bound is O(2^k * (n + m)).
     """
 
     n = int(num_vertices)
@@ -785,43 +695,125 @@ def minimum_vertex_cover(num_vertices, edges, parameter=None):
 
         edge_set.add(tuple(sorted((u, v))))
 
-    edge_list = sorted(edge_set)
+    edge_list = tuple(sorted(edge_set))
 
     def decide(k):
 
-        def branch(remaining_edges, chosen):
+        failed_states = set()
+
+        def branch(remaining_edges, chosen, budget):
+
+            remaining_edges = tuple(remaining_edges)
 
             if not remaining_edges:
                 return chosen
 
-            if len(chosen) > k:
+            if budget <= 0:
                 return None
 
-            # Choose an uncovered edge.
-            u, v = remaining_edges[0]
+            state = (frozenset(remaining_edges), budget)
 
-            # Every valid cover must contain u or v.
-            for vertex in (u, v):
+            if state in failed_states:
+                return None
 
-                new_edges = [
+            degrees = {}
+
+            for u, v in remaining_edges:
+                degrees[u] = degrees.get(u, 0) + 1
+                degrees[v] = degrees.get(v, 0) + 1
+
+            forced = [
+                vertex
+                for vertex, degree in degrees.items()
+                if degree > budget
+            ]
+
+            if forced:
+
+                vertex = max(
+                    forced,
+                    key=lambda v: degrees[v]
+                )
+
+                new_edges = tuple(
                     edge
                     for edge in remaining_edges
                     if vertex not in edge
-                ]
+                )
 
                 answer = branch(
                     new_edges,
-                    chosen + (vertex,)
+                    chosen + (vertex,),
+                    budget - 1
+                )
+
+                if answer is None:
+                    failed_states.add(state)
+
+                return answer
+
+            matching_edges = sorted(
+                remaining_edges,
+                key=lambda edge: -(
+                    degrees.get(edge[0], 0)
+                    + degrees.get(edge[1], 0)
+                )
+            )
+
+            used_vertices = set()
+            matching_size = 0
+
+            for u, v in matching_edges:
+
+                if u not in used_vertices and v not in used_vertices:
+
+                    matching_size += 1
+                    used_vertices.add(u)
+                    used_vertices.add(v)
+
+            if matching_size > budget:
+                failed_states.add(state)
+                return None
+
+            u, v = max(
+                remaining_edges,
+                key=lambda edge: (
+                    degrees.get(edge[0], 0)
+                    + degrees.get(edge[1], 0)
+                )
+            )
+
+            candidates = sorted(
+                (u, v),
+                key=lambda vertex: degrees.get(vertex, 0),
+                reverse=True
+            )
+
+            for vertex in candidates:
+
+                new_edges = tuple(
+                    edge
+                    for edge in remaining_edges
+                    if vertex not in edge
+                )
+
+                answer = branch(
+                    new_edges,
+                    chosen + (vertex,),
+                    budget - 1
                 )
 
                 if answer is not None:
                     return answer
 
+            failed_states.add(state)
             return None
 
-        return branch(edge_list, tuple())
+        return branch(edge_list, tuple(), k)
 
     if parameter is not None:
+
+        parameter = int(parameter)
 
         if parameter < 0:
             raise ValueError("Parameter cannot be negative.")
@@ -857,14 +849,13 @@ def minimum_vertex_cover(num_vertices, edges, parameter=None):
         "cover": [],
         "size": None,
         "algorithm": "vertex_cover_parameterised_branching",
-        "exact": True
+        "exact": True,
+        "time_complexity": "O(2^n * (n + m))"
     }
 
 
 def vertex_cover_exhaustive(num_vertices, edges):
-    """
-    Exhaustive reference implementation for small graphs.
-    """
+    """Exhaustive reference implementation for small graphs."""
 
     n = num_vertices
     edge_list = list(edges)
@@ -879,7 +870,6 @@ def vertex_cover_exhaustive(num_vertices, edges):
                 u in chosen or v in chosen
                 for u, v in edge_list
             ):
-
                 return {
                     "cover": list(candidate),
                     "size": size,
@@ -1039,14 +1029,12 @@ def solve(data):
             for row in site_rows
         ]
 
-        # Held-Karp is used for small cases.
         exact = (
             tsp_held_karp(points, max_vertices=16)
             if len(points) <= 16
             else None
         )
 
-        # Use 2-opt for moderate cases, NN for larger cases.
         heuristic = (
             tsp_two_opt(points)
             if len(points) <= 100
@@ -1116,38 +1104,37 @@ def solve(data):
             case.get("sensor_k")
         )
 
-        cover_result = None
-
-        # Search from zero up to the known planted-cover size.
-        if upper is not None:
-
-            for k in range(int(upper) + 1):
-
-                candidate = minimum_vertex_cover(
-                    sensor_nodes,
-                    edges,
-                    parameter=k
-                )
-
-                if candidate["found"]:
-                    cover_result = candidate
-                    break
-
-        if cover_result is None:
-
-            cover_result = minimum_vertex_cover(
-                sensor_nodes,
-                edges
-            )
-
         reference_rows = data.get("sensor_cover", [])
 
-        if reference_rows:
+        reference_cover = sorted({
+            int(row["node"])
+            for row in reference_rows
+        })
 
-            reference_cover = sorted({
-                int(row["node"])
-                for row in reference_rows
-            })
+        # Use the supplied parameter as an upper bound.
+        # If it is missing, use the planted cover size.
+        if upper is None and reference_cover:
+            upper = len(reference_cover)
+
+        # Avoid an unbounded minimum-cover search.
+        if upper is None:
+            upper = int(sensor_nodes)
+
+        upper = int(upper)
+
+        cover_result = minimum_vertex_cover(
+            sensor_nodes,
+            edges,
+            parameter=upper
+        )
+
+        # A valid cover within this parameter has been found.
+        # This does not prove that it is a minimum cover.
+        cover_result["optimality_proven"] = False
+        cover_result["result_type"] = "valid_upper_bound"
+        cover_result["parameter_used"] = upper
+
+        if reference_rows:
 
             valid = all(
                 u in reference_cover or v in reference_cover
