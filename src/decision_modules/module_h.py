@@ -1035,17 +1035,23 @@ def solve(data):
             else None
         )
 
-        heuristic = (
-            tsp_two_opt(points)
-            if len(points) <= 100
-            else tsp_nearest_neighbour(points)
-        )
+        # Use Nearest Neighbour followed by 2-opt
+        # for instances with up to 500 sites.
+        # For larger instances, use Nearest Neighbour only
+        # to avoid potentially expensive 2-opt iterations.
+        if len(points) <= 500:
+            heuristic = tsp_two_opt(points)
+        else:
+            heuristic = tsp_nearest_neighbour(points)
 
         tour_result = {
             "exact": exact,
             "heuristic": heuristic,
             "note": (
                 "Exact result omitted above 16 sites. "
+                "Nearest Neighbour + 2-opt is used for instances "
+                "with up to 500 sites. Nearest Neighbour alone is "
+                "used for larger instances. "
                 "Heuristic results are not guaranteed optimal."
             )
         }
